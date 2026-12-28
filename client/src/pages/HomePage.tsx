@@ -62,27 +62,6 @@ const DEFAULT_FORM: FormFields = {
   },
 };
 
-// Generates an alphanumeric slug using ASCII ranges:
-// 48-57 => 0-9, 65-90 => A-Z, 97-122 => a-z.
-function randomSlug(length = 8) {
-  return Array.from(
-    { length },
-    () => {
-      const index = Math.floor(Math.random() * 62);
-
-      if (index < 10) {
-        return String.fromCharCode(48 + index);
-      }
-
-      if (index < 36) {
-        return String.fromCharCode(65 + (index - 10));
-      }
-
-      return String.fromCharCode(97 + (index - 36));
-    },
-  ).join("");
-}
-
 function mapApiShortUrlToRecord(item: ApiShortUrl): ShortLinkRecord {
   return {
     id: String(item.id),
@@ -134,7 +113,7 @@ function HomePage() {
       throw new Error("Failed to load links");
     }
 
-    setLinks((payload.data ?? []).map(mapApiShortUrlToRecord));
+    return (payload.data ?? []).map(mapApiShortUrlToRecord);
   };
 
   useEffect(() => {
@@ -142,11 +121,13 @@ function HomePage() {
 
     const fetchLinks = async () => {
       try {
-        await loadSavedLinks();
+        const savedLinks = await loadSavedLinks();
 
         if (!active) {
           return;
         }
+
+        setLinks(savedLinks);
       } catch {
         if (active) {
           setError("Failed to load saved links");
@@ -197,7 +178,6 @@ function HomePage() {
     try {
       setIsSubmitting(true);
 
-      const generatedSlug = trimmedSlug || randomSlug(form.numChars);
       const response = await fetch(`${API_BASE_URL}/short-urls`, {
         method: "POST",
         headers: {
@@ -205,7 +185,8 @@ function HomePage() {
         },
         body: JSON.stringify({
           longUrl: resolved.toString(),
-          customSlug: generatedSlug,
+          customSlug: trimmedSlug || undefined,
+          numChars: form.numChars,
           expiresAt: form.expiresAt ? form.expiresAt.toISOString() : undefined,
         }),
       });
@@ -222,7 +203,8 @@ function HomePage() {
         return;
       }
 
-      await loadSavedLinks();
+      const savedLinks = await loadSavedLinks();
+      setLinks(savedLinks);
       setForm({ ...DEFAULT_FORM, longUrl: trimmedUrl });
     } catch {
       setError("Unable to reach API at http://localhost:8000");
@@ -256,7 +238,8 @@ function HomePage() {
         return;
       }
 
-      await loadSavedLinks();
+      const savedLinks = await loadSavedLinks();
+      setLinks(savedLinks);
     } catch {
       setError("Unable to reach API at http://localhost:8000");
     }
@@ -316,14 +299,20 @@ function HomePage() {
 
                 <div>
                   <label htmlFor="num-chars" className="mb-1 block text-sm text-slate-300">
-                    Number of characters (optional)
+                    Number of characters (server generated)
                   </label>
                   <input
                     id="num-chars"
-                    type="text"
+                    type="number"
+                    min={3}
+                    max={30}
                     value={form.numChars}
-                    onChange={(event) => setForm((value) => ({ ...value, numChars: Number(event.target.value) }))}
-                    placeholder="8"
+                    onChange={(event) =>
+                      setForm((value) => ({
+                        ...value,
+                        numChars: Number(event.target.value),
+                      }))
+                    }
                     className="w-full rounded-md border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm outline-none ring-cyan-400/40 transition placeholder:text-slate-500 focus:ring"
                   />
                 </div>

@@ -14,9 +14,10 @@ import { shortUrlCache } from "./services/short-url-cache";
 dotenv.config();
 
 const app = express();
-import { db } from "./db/knex";
 
 const DEFAULT_SLUG_LENGTH = 7;
+const MIN_SLUG_LENGTH = 7;
+const MAX_SLUG_LENGTH = 30;
 const MAX_SLUG_GENERATION_ATTEMPTS = 5;
 const SLUG_PATTERN = /^[a-zA-Z0-9_-]{3,30}$/;
 
@@ -79,42 +80,12 @@ function getSingleHeaderValue(header: string | string[] | undefined) {
 app.use(cors());
 app.use(express.json());
 
-/*
-##################################################
-||                                              ||
-||              Example endpoints               ||
-||                                              ||
-##################################################
-*/
-
-// Root endpoint - Returns a simple hello world message and default client port
-app.get("/", async (_req, res) => {
-  res.json({ hello: "world", "client-default-port": 3000 });
-});
-
-// GET /examples - Fetches all records from the example_foreign_table
-app.get("/examples", async (_req, res) => {
-  const docs = await db("example_foreign_table").select("*");
-  res.json({ docs });
-});
-
-// POST /examples - Creates a new record with auth method and name, returns the created document
-app.post("/examples", async (req, res) => {
-  const { authMethod, name } = req.body;
-  const [doc] = await db("example_foreign_table")
-    .insert({
-      authMethod,
-      name,
-    })
-    .returning("*");
-  res.json({ doc });
-});
-
 app.post(
   "/short-urls",
   asyncHandler(async (req, res) => {
     const longUrl = String(req.body?.longUrl ?? "").trim();
     const customSlug = String(req.body?.customSlug ?? "").trim();
+    const rawNumChars = req.body?.numChars;
     const expiresAt = req.body?.expiresAt ? String(req.body.expiresAt).trim() : "";
 
     if (!longUrl || !isValidHttpUrl(longUrl)) {
@@ -123,6 +94,18 @@ app.post(
 
     if (customSlug && !SLUG_PATTERN.test(customSlug)) {
       throw new ApiError(400, "`customSlug` must be 3-30 characters and contain only letters, numbers, - or _");
+    }
+
+    let generatedSlugLength = DEFAULT_SLUG_LENGTH;
+    if (!customSlug && rawNumChars !== undefined) {
+      const parsedNumChars = Number(rawNumChars);
+      const isInt = Number.isInteger(parsedNumChars);
+
+      if (!isInt || parsedNumChars < MIN_SLUG_LENGTH || parsedNumChars > MAX_SLUG_LENGTH) {
+        throw new ApiError(400, `\`numChars\` must be an integer between ${MIN_SLUG_LENGTH} and ${MAX_SLUG_LENGTH}`);
+      }
+
+      generatedSlugLength = parsedNumChars;
     }
 
     let normalizedExpiresAt: string | undefined;
@@ -164,7 +147,7 @@ app.post(
       }
     } else {
       for (let attempt = 0; attempt < MAX_SLUG_GENERATION_ATTEMPTS; attempt += 1) {
-        row = await tryCreate(randomSlug());
+        row = await tryCreate(randomSlug(generatedSlugLength));
         if (row) {
           break;
         }
