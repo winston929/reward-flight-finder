@@ -1,5 +1,4 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import {
@@ -47,6 +46,16 @@ const DEFAULT_FORM: FormFields = {
     content: "",
   },
 };
+
+const MAX_URL_DISPLAY_LENGTH = 60;
+
+function truncateUrlDisplay(value: string, maxLength = MAX_URL_DISPLAY_LENGTH) {
+  if (value.length <= maxLength) {
+    return value;
+  }
+
+  return `${value.slice(0, maxLength - 3)}...`;
+}
 
 function HomePage() {
   // Current form values.
@@ -117,10 +126,12 @@ function HomePage() {
     setError("");
 
     const trimmedUrl = form.longUrl.trim();
+    const hasProtocol = /^[a-zA-Z][a-zA-Z\d+.-]*:/.test(trimmedUrl);
+    const normalizedUrl = hasProtocol ? trimmedUrl : `http://${trimmedUrl}`;
     const trimmedSlug = form.customSlug.trim();
 
     // Validate destination URL protocol and syntax.
-    if (!isValidHttpUrl(trimmedUrl)) {
+    if (!isValidHttpUrl(normalizedUrl)) {
       setError("Enter a valid URL starting with http:// or https://");
       return;
     }
@@ -132,7 +143,7 @@ function HomePage() {
     }
 
     // Build final destination URL and append non-empty UTM params.
-    const resolved = new URL(trimmedUrl);
+    const resolved = new URL(normalizedUrl);
     const utmEntries = Object.entries(form.utm).filter(([, value]) => value.trim().length > 0);
 
     utmEntries.forEach(([key, value]) => {
@@ -169,7 +180,7 @@ function HomePage() {
 
       const savedLinks = await loadSavedLinks();
       setLinks(savedLinks);
-      setForm({ ...DEFAULT_FORM, longUrl: trimmedUrl });
+      setForm({ ...DEFAULT_FORM, longUrl: normalizedUrl });
     } catch {
       setError("Unable to reach API at http://localhost:8000");
     } finally {
@@ -217,12 +228,6 @@ function HomePage() {
             <p className="text-sm font-medium text-cyan-300">URL Shortener</p>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight">Create and manage short links</h1>
           </div>
-          <Link
-            to="/second"
-            className="rounded-md border border-slate-700 px-3 py-2 text-sm text-slate-200 transition hover:border-cyan-400 hover:text-cyan-200"
-          >
-            Secondary page
-          </Link>
         </header>
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -237,9 +242,24 @@ function HomePage() {
                 </label>
                 <input
                   id="long-url"
-                  type="url"
+                  type="text"
+                  inputMode="url"
                   value={form.longUrl}
                   onChange={(event) => setForm((value) => ({ ...value, longUrl: event.target.value }))}
+                  onBlur={(event) => {
+                    const value = event.target.value.trim();
+                    if (!value) {
+                      return;
+                    }
+
+                    const hasProtocol = /^[a-zA-Z][a-zA-Z\d+.-]*:/.test(value);
+                    if (!hasProtocol) {
+                      setForm((current) => ({
+                        ...current,
+                        longUrl: `https://${value}`,
+                      }));
+                    }
+                  }}
                   placeholder="https://example.com/some/very/long/path"
                   className="w-full rounded-md border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm outline-none ring-cyan-400/40 transition placeholder:text-slate-500 focus:ring"
                   required
@@ -263,12 +283,12 @@ function HomePage() {
 
                 <div>
                   <label htmlFor="num-chars" className="mb-1 block text-sm text-slate-300">
-                    Number of characters (server generated)
+                    Number of characters (8-30, optional)
                   </label>
                   <input
                     id="num-chars"
                     type="number"
-                    min={3}
+                    min={8}
                     max={30}
                     value={form.numChars}
                     onChange={(event) =>
@@ -361,7 +381,9 @@ function HomePage() {
                 <div className="mt-3 space-y-3">
                   <div className="rounded-md border border-slate-700 bg-slate-950/70 p-3">
                     <p className="text-xs uppercase tracking-wider text-slate-400">Short URL</p>
-                    <a href={latestLink.shortUrl} className="mt-1 break-all text-cyan-300">{latestLink.shortUrl}</a>
+                    <a href={latestLink.shortUrl} title={latestLink.shortUrl} className="mt-1 block truncate text-cyan-300">
+                      {latestLink.shortUrl}
+                    </a>
                   </div>
                   <div className="flex gap-2">
                     <button
@@ -401,7 +423,13 @@ function HomePage() {
                     return (
                       <li key={link.id} className="rounded-lg border border-slate-800 bg-slate-950/50 p-3">
                         <div className="mb-2 flex items-center justify-between gap-2">
-                          <a href={link.shortUrl} target="_blank" rel="noreferrer" className="mt-1 break-all text-cyan-300">
+                          <a
+                            href={link.shortUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            title={link.shortUrl}
+                            className="mt-1 block max-w-[75%] truncate text-cyan-300"
+                          >
                             {link.shortUrl}
                           </a>
                           <span
@@ -412,7 +440,9 @@ function HomePage() {
                             {isExpired ? "Expired" : "Active"}
                           </span>
                         </div>
-                        <p className="truncate text-xs text-slate-400">{link.resolvedUrl}</p>
+                        <p title={link.resolvedUrl} className="truncate text-xs text-slate-400">
+                          {truncateUrlDisplay(link.resolvedUrl)}
+                        </p>
                         <div className="mt-3 flex gap-2">
                           <button
                             type="button"
