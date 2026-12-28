@@ -1,0 +1,70 @@
+<section class="card">
+  <div class="icon-wrap icon-redirect" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 5L21 12L14 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </div>
+  <div class="code">Redirect</div>
+  <h1>Taking you to your destination<span id="redirect-dots">.</span></h1>
+  <p>
+    You will be redirected in <span id="redirect-seconds">{{redirectDelaySeconds}}</span> seconds.
+  </p>
+  <p class="hint hint-row">
+    <svg class="hint-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M15 3H21V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M21 14V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <span>Destination: <a href="{{destinationUrl}}">{{destinationUrl}}</a></span>
+  </p>
+  <script>
+    (function () {
+      var target = "{{destinationUrl}}";
+      var remaining = Number("{{redirectDelaySeconds}}") || 5;
+      var label = document.getElementById("redirect-seconds");
+      var dots = document.getElementById("redirect-dots");
+      var isRedirected = false;
+
+      if (remaining <= 0) {
+        isRedirected = true;
+        window.location.assign(target);
+        return;
+      }
+
+      var animateDots = function (count) {
+        if (isRedirected) {
+          return;
+        }
+
+        if (dots) {
+          dots.textContent = ".".repeat((count % 3) + 1);
+        }
+
+        setTimeout(function () {
+          animateDots(count + 1);
+        }, 350);
+      };
+
+      animateDots(0);
+
+      var tick = function () {
+        remaining -= 1;
+
+        if (remaining <= 0) {
+          isRedirected = true;
+          window.location.assign(target);
+          return;
+        }
+
+        if (label) {
+          label.textContent = String(remaining);
+        }
+
+        setTimeout(tick, 1000);
+      };
+
+      setTimeout(tick, 1000);
+    })();
+  </script>
+</section>

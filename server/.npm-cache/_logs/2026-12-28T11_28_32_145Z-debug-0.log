@@ -1,0 +1,488 @@
+0 verbose cli /Users/winston/.nvm/versions/node/v18.18.0/bin/node /Users/winston/.nvm/versions/node/v18.18.0/bin/npm
+1 info using npm@9.8.1
+2 info using node@v18.18.0
+3 timing npm:load:whichnode Completed in 4ms
+4 timing config:load:defaults Completed in 6ms
+5 timing config:load:file:/Users/winston/.nvm/versions/node/v18.18.0/lib/node_modules/npm/npmrc Completed in 1ms
+6 timing config:load:builtin Completed in 1ms
+7 timing config:load:cli Completed in 3ms
+8 timing config:load:env Completed in 0ms
+9 timing config:load:file:/Users/winston/Documents/Code/takehome/server/.npmrc Completed in 0ms
+10 timing config:load:project Completed in 1ms
+11 timing config:load:file:/Users/winston/.npmrc Completed in 0ms
+12 timing config:load:user Completed in 0ms
+13 timing config:load:file:/Users/winston/.nvm/versions/node/v18.18.0/etc/npmrc Completed in 0ms
+14 timing config:load:global Completed in 0ms
+15 timing config:load:setEnvs Completed in 1ms
+16 timing config:load Completed in 14ms
+17 timing npm:load:configload Completed in 14ms
+18 timing config:load:flatten Completed in 3ms
+19 timing npm:load:mkdirpcache Completed in 1ms
+20 timing npm:load:mkdirplogs Completed in 0ms
+21 verbose title npm install
+22 verbose argv "install" "--cache" ".npm-cache"
+23 timing npm:load:setTitle Completed in 10ms
+24 timing npm:load:display Completed in 1ms
+25 verbose logfile logs-max:10 dir:/Users/winston/Documents/Code/takehome/server/.npm-cache/_logs/2026-12-28T11_28_32_145Z-
+26 verbose logfile /Users/winston/Documents/Code/takehome/server/.npm-cache/_logs/2026-12-28T11_28_32_145Z-debug-0.log
+27 timing npm:load:logFile Completed in 13ms
+28 timing npm:load:timers Completed in 0ms
+29 timing npm:load:configScope Completed in 0ms
+30 timing npm:load Completed in 65ms
+31 timing arborist:ctor Completed in 1ms
+32 timing idealTree:init Completed in 99ms
+33 timing idealTree:userRequests Completed in 1ms
+34 silly idealTree buildDeps
+35 silly fetch manifest vitest@^2.1.8
+36 silly logfile done cleaning log files
+37 timing arborist:ctor Completed in 0ms
+38 http fetch GET 200 https://registry.npmjs.org/vitest 179ms (cache miss)
+39 silly fetch manifest @edge-runtime/vm@*
+40 http fetch GET 200 https://registry.npmjs.org/npm 380ms (cache miss)
+41 http fetch GET 200 https://registry.npmjs.org/@edge-runtime%2fvm 56ms (cache miss)
+42 silly fetch manifest @types/node@^22.10.7
+43 http fetch GET 200 https://registry.npmjs.org/@types%2fnode 114ms (cache miss)
+44 silly fetch manifest @vitest/browser@2.1.9
+45 http fetch GET 200 https://registry.npmjs.org/@vitest%2fbrowser 57ms (cache miss)
+46 silly fetch manifest playwright@*
+47 http fetch GET 200 https://registry.npmjs.org/playwright 180ms (cache miss)
+48 silly fetch manifest webdriverio@*
+49 http fetch GET 200 https://registry.npmjs.org/webdriverio 77ms (cache miss)
+50 silly fetch manifest puppeteer-core@>=24 <26
+51 http fetch GET 200 https://registry.npmjs.org/puppeteer-core 52ms (cache miss)
+52 silly fetch manifest @vitest/ui@2.1.9
+53 http fetch GET 200 https://registry.npmjs.org/@vitest%2fui 66ms (cache miss)
+54 silly fetch manifest happy-dom@*
+55 http fetch GET 200 https://registry.npmjs.org/happy-dom 68ms (cache miss)
+56 silly fetch manifest jsdom@*
+57 http fetch GET 200 https://registry.npmjs.org/jsdom 47ms (cache miss)
+58 silly fetch manifest @napi-rs/canvas@^1.0.13
+59 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2fcanvas 57ms (cache miss)
+60 silly placeDep ROOT vitest@2.1.9 OK for: server@1.0.0 want: ^2.1.8
+61 silly fetch manifest chai@^5.1.2
+62 silly fetch manifest vite@^5.0.0
+63 silly fetch manifest debug@^4.3.7
+64 silly fetch manifest pathe@^1.1.2
+65 silly fetch manifest std-env@^3.8.0
+66 silly fetch manifest tinyexec@^0.3.1
+67 silly fetch manifest tinypool@^1.0.1
+68 silly fetch manifest tinybench@^2.9.0
+69 silly fetch manifest vite-node@2.1.9
+70 silly fetch manifest @vitest/spy@2.1.9
+71 silly fetch manifest expect-type@^1.1.0
+72 silly fetch manifest tinyrainbow@^1.2.0
+73 silly fetch manifest magic-string@^0.30.12
+74 silly fetch manifest @vitest/utils@2.1.9
+75 silly fetch manifest @vitest/expect@2.1.9
+76 silly fetch manifest @vitest/mocker@2.1.9
+77 silly fetch manifest @vitest/runner@2.1.9
+78 silly fetch manifest @vitest/snapshot@2.1.9
+79 silly fetch manifest why-is-node-running@^2.3.0
+80 silly fetch manifest @vitest/pretty-format@^2.1.9
+81 http fetch GET 200 https://registry.npmjs.org/chai 73ms (cache miss)
+82 http fetch GET 200 https://registry.npmjs.org/@vitest%2fmocker 107ms (cache miss)
+83 http fetch GET 200 https://registry.npmjs.org/vite 150ms (cache miss)
+84 http fetch GET 200 https://registry.npmjs.org/@vitest%2fsnapshot 194ms (cache miss)
+85 http fetch GET 200 https://registry.npmjs.org/@vitest%2frunner 196ms (cache miss)
+86 http fetch GET 200 https://registry.npmjs.org/why-is-node-running 224ms (cache miss)
+87 http fetch GET 200 https://registry.npmjs.org/tinyexec 247ms (cache miss)
+88 http fetch GET 200 https://registry.npmjs.org/pathe 256ms (cache miss)
+89 http fetch GET 200 https://registry.npmjs.org/tinybench 259ms (cache miss)
+90 http fetch GET 200 https://registry.npmjs.org/debug 271ms (cache miss)
+91 http fetch GET 200 https://registry.npmjs.org/tinyrainbow 276ms (cache miss)
+92 http fetch GET 200 https://registry.npmjs.org/@vitest%2fpretty-format 272ms (cache miss)
+93 http fetch GET 200 https://registry.npmjs.org/std-env 285ms (cache miss)
+94 http fetch GET 200 https://registry.npmjs.org/tinypool 285ms (cache miss)
+95 http fetch GET 200 https://registry.npmjs.org/magic-string 288ms (cache miss)
+96 http fetch GET 200 https://registry.npmjs.org/expect-type 304ms (cache miss)
+97 http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect 304ms (cache miss)
+98 http fetch GET 200 https://registry.npmjs.org/@vitest%2fspy 336ms (cache miss)
+99 http fetch GET 200 https://registry.npmjs.org/@vitest%2futils 336ms (cache miss)
+100 http fetch GET 200 https://registry.npmjs.org/vite-node 345ms (cache miss)
+101 timing idealTree:#root Completed in 1472ms
+102 silly fetch manifest @types/node@^18.0.0 || >=20.0.0
+103 silly fetch manifest less@*
+104 http fetch GET 200 https://registry.npmjs.org/less 53ms (cache miss)
+105 silly fetch manifest lightningcss@^1.21.0
+106 http fetch GET 200 https://registry.npmjs.org/lightningcss 43ms (cache miss)
+107 silly fetch manifest sass@*
+108 http fetch GET 200 https://registry.npmjs.org/sass 65ms (cache miss)
+109 silly fetch manifest sass-embedded@*
+110 http fetch GET 200 https://registry.npmjs.org/sass-embedded 52ms (cache miss)
+111 silly fetch manifest stylus@*
+112 http fetch GET 200 https://registry.npmjs.org/stylus 42ms (cache miss)
+113 silly fetch manifest sugarss@*
+114 http fetch GET 200 https://registry.npmjs.org/sugarss 42ms (cache miss)
+115 silly fetch manifest postcss@^8.3.3
+116 http fetch GET 200 https://registry.npmjs.org/postcss 64ms (cache miss)
+117 silly fetch manifest terser@^5.4.0
+118 http fetch GET 200 https://registry.npmjs.org/terser 51ms (cache miss)
+119 silly fetch manifest msw@^2.4.9
+120 http fetch GET 200 https://registry.npmjs.org/msw 68ms (cache miss)
+121 silly fetch manifest typescript@>= 4.8.x
+122 http fetch GET 200 https://registry.npmjs.org/typescript 143ms (cache miss)
+123 silly placeDep ROOT @vitest/expect@2.1.9 OK for: vitest@2.1.9 want: 2.1.9
+124 silly placeDep ROOT @vitest/mocker@2.1.9 OK for: vitest@2.1.9 want: 2.1.9
+125 silly fetch manifest estree-walker@^3.0.3
+126 silly placeDep ROOT @vitest/pretty-format@2.1.9 OK for: vitest@2.1.9 want: ^2.1.9
+127 silly placeDep ROOT @vitest/runner@2.1.9 OK for: vitest@2.1.9 want: 2.1.9
+128 silly placeDep ROOT @vitest/snapshot@2.1.9 OK for: vitest@2.1.9 want: 2.1.9
+129 silly placeDep ROOT @vitest/spy@2.1.9 OK for: vitest@2.1.9 want: 2.1.9
+130 silly fetch manifest tinyspy@^3.0.2
+131 silly placeDep ROOT @vitest/utils@2.1.9 OK for: vitest@2.1.9 want: 2.1.9
+132 silly fetch manifest loupe@^3.1.2
+133 silly placeDep ROOT chai@5.3.3 OK for: vitest@2.1.9 want: ^5.1.2
+134 silly fetch manifest loupe@^3.1.0
+135 silly fetch manifest pathval@^2.0.0
+136 silly fetch manifest deep-eql@^5.0.1
+137 silly fetch manifest check-error@^2.1.1
+138 silly fetch manifest assertion-error@^2.0.1
+139 silly placeDep node_modules/vitest debug@4.4.3 OK for: vitest@2.1.9 want: ^4.3.7
+140 silly fetch manifest ms@^2.1.3
+141 silly placeDep ROOT expect-type@1.4.0 OK for: vitest@2.1.9 want: ^1.1.0
+142 silly placeDep ROOT magic-string@0.30.21 OK for: vitest@2.1.9 want: ^0.30.12
+143 silly fetch manifest @jridgewell/sourcemap-codec@^1.5.5
+144 silly placeDep ROOT pathe@1.1.2 OK for: vitest@2.1.9 want: ^1.1.2
+145 silly placeDep ROOT std-env@3.10.0 OK for: vitest@2.1.9 want: ^3.8.0
+146 silly placeDep ROOT tinybench@2.9.0 OK for: vitest@2.1.9 want: ^2.9.0
+147 silly placeDep ROOT tinyexec@0.3.2 OK for: vitest@2.1.9 want: ^0.3.1
+148 silly placeDep ROOT tinypool@1.1.1 OK for: vitest@2.1.9 want: ^1.0.1
+149 silly placeDep ROOT tinyrainbow@1.2.0 OK for: vitest@2.1.9 want: ^1.2.0
+150 silly placeDep ROOT vite@5.4.21 OK for: vitest@2.1.9 want: ^5.0.0
+151 silly fetch manifest rollup@^4.20.0
+152 silly fetch manifest esbuild@^0.21.3
+153 silly fetch manifest postcss@^8.4.43
+154 silly placeDep ROOT vite-node@2.1.9 OK for: vitest@2.1.9 want: 2.1.9
+155 silly fetch manifest cac@^6.7.14
+156 silly fetch manifest es-module-lexer@^1.5.4
+157 silly placeDep ROOT why-is-node-running@2.3.0 OK for: vitest@2.1.9 want: ^2.3.0
+158 silly fetch manifest siginfo@^2.0.0
+159 silly fetch manifest stackback@0.0.2
+160 http fetch GET 200 https://registry.npmjs.org/siginfo 76ms (cache miss)
+161 http fetch GET 200 https://registry.npmjs.org/deep-eql 106ms (cache miss)
+162 http fetch GET 200 https://registry.npmjs.org/pathval 108ms (cache miss)
+163 http fetch GET 200 https://registry.npmjs.org/estree-walker 121ms (cache miss)
+164 http fetch GET 200 https://registry.npmjs.org/check-error 108ms (cache miss)
+165 http fetch GET 200 https://registry.npmjs.org/ms 108ms (cache miss)
+166 http fetch GET 200 https://registry.npmjs.org/tinyspy 120ms (cache miss)
+167 http fetch GET 200 https://registry.npmjs.org/loupe 120ms (cache miss)
+168 http fetch GET 200 https://registry.npmjs.org/@jridgewell%2fsourcemap-codec 110ms (cache miss)
+169 http fetch GET 200 https://registry.npmjs.org/loupe 121ms (cache miss)
+170 http fetch GET 200 https://registry.npmjs.org/assertion-error 120ms (cache miss)
+171 http fetch GET 200 https://registry.npmjs.org/stackback 100ms (cache miss)
+172 http fetch GET 200 https://registry.npmjs.org/es-module-lexer 111ms (cache miss)
+173 http fetch GET 200 https://registry.npmjs.org/cac 115ms (cache miss)
+174 http fetch GET 200 https://registry.npmjs.org/esbuild 132ms (cache miss)
+175 http fetch GET 200 https://registry.npmjs.org/rollup 154ms (cache miss)
+176 timing idealTree:node_modules/vitest Completed in 961ms
+177 timing idealTree:node_modules/@vitest/expect Completed in 0ms
+178 silly placeDep ROOT estree-walker@3.0.3 OK for: @vitest/mocker@2.1.9 want: ^3.0.3
+179 silly fetch manifest @types/estree@^1.0.0
+180 http fetch GET 200 https://registry.npmjs.org/@types%2festree 38ms (cache miss)
+181 timing idealTree:node_modules/@vitest/mocker Completed in 40ms
+182 timing idealTree:node_modules/@vitest/pretty-format Completed in 1ms
+183 timing idealTree:node_modules/@vitest/runner Completed in 0ms
+184 timing idealTree:node_modules/@vitest/snapshot Completed in 0ms
+185 silly placeDep ROOT tinyspy@3.0.2 OK for: @vitest/spy@2.1.9 want: ^3.0.2
+186 timing idealTree:node_modules/@vitest/spy Completed in 1ms
+187 silly placeDep ROOT loupe@3.2.1 OK for: @vitest/utils@2.1.9 want: ^3.1.2
+188 timing idealTree:node_modules/@vitest/utils Completed in 2ms
+189 silly placeDep ROOT assertion-error@2.0.1 OK for: chai@5.3.3 want: ^2.0.1
+190 silly placeDep ROOT check-error@2.1.3 OK for: chai@5.3.3 want: ^2.1.1
+191 silly placeDep ROOT deep-eql@5.0.2 OK for: chai@5.3.3 want: ^5.0.1
+192 silly placeDep ROOT pathval@2.0.1 OK for: chai@5.3.3 want: ^2.0.0
+193 timing idealTree:node_modules/chai Completed in 3ms
+194 timing idealTree:node_modules/assertion-error Completed in 0ms
+195 timing idealTree:node_modules/check-error Completed in 0ms
+196 timing idealTree:node_modules/deep-eql Completed in 0ms
+197 silly placeDep ROOT @types/estree@1.0.11 OK for: estree-walker@3.0.3 want: ^1.0.0
+198 timing idealTree:node_modules/estree-walker Completed in 1ms
+199 timing idealTree:node_modules/@types/estree Completed in 0ms
+200 timing idealTree:node_modules/expect-type Completed in 0ms
+201 timing idealTree:node_modules/loupe Completed in 0ms
+202 silly placeDep ROOT @jridgewell/sourcemap-codec@1.6.0 OK for: magic-string@0.30.21 want: ^1.5.5
+203 timing idealTree:node_modules/magic-string Completed in 2ms
+204 timing idealTree:node_modules/@jridgewell/sourcemap-codec Completed in 0ms
+205 timing idealTree:node_modules/pathe Completed in 0ms
+206 timing idealTree:node_modules/pathval Completed in 0ms
+207 timing idealTree:node_modules/std-env Completed in 0ms
+208 timing idealTree:node_modules/tinybench Completed in 0ms
+209 timing idealTree:node_modules/tinyexec Completed in 0ms
+210 timing idealTree:node_modules/tinypool Completed in 0ms
+211 timing idealTree:node_modules/tinyrainbow Completed in 0ms
+212 timing idealTree:node_modules/tinyspy Completed in 0ms
+213 silly placeDep node_modules/vite esbuild@0.21.5 OK for: vite@5.4.21 want: ^0.21.3
+214 silly fetch manifest @esbuild/aix-ppc64@0.21.5
+215 silly fetch manifest @esbuild/linux-arm@0.21.5
+216 silly fetch manifest @esbuild/linux-x64@0.21.5
+217 silly fetch manifest @esbuild/sunos-x64@0.21.5
+218 silly fetch manifest @esbuild/win32-x64@0.21.5
+219 silly fetch manifest @esbuild/darwin-x64@0.21.5
+220 silly fetch manifest @esbuild/linux-ia32@0.21.5
+221 silly fetch manifest @esbuild/netbsd-x64@0.21.5
+222 silly fetch manifest @esbuild/win32-ia32@0.21.5
+223 silly fetch manifest @esbuild/android-arm@0.21.5
+224 silly fetch manifest @esbuild/android-x64@0.21.5
+225 silly fetch manifest @esbuild/freebsd-x64@0.21.5
+226 silly fetch manifest @esbuild/linux-arm64@0.21.5
+227 silly fetch manifest @esbuild/linux-ppc64@0.21.5
+228 silly fetch manifest @esbuild/linux-s390x@0.21.5
+229 silly fetch manifest @esbuild/openbsd-x64@0.21.5
+230 silly fetch manifest @esbuild/win32-arm64@0.21.5
+231 silly fetch manifest @esbuild/darwin-arm64@0.21.5
+232 silly fetch manifest @esbuild/android-arm64@0.21.5
+233 silly fetch manifest @esbuild/freebsd-arm64@0.21.5
+234 silly fetch manifest @esbuild/linux-loong64@0.21.5
+235 silly fetch manifest @esbuild/linux-riscv64@0.21.5
+236 silly fetch manifest @esbuild/linux-mips64el@0.21.5
+237 silly placeDep ROOT postcss@8.5.35 OK for: vite@5.4.21 want: ^8.4.43
+238 silly fetch manifest nanoid@^3.3.20
+239 silly fetch manifest picocolors@^1.1.1
+240 silly fetch manifest source-map-js@^1.3.0
+241 silly placeDep ROOT rollup@4.71.1 OK for: vite@5.4.21 want: ^4.20.0
+242 silly fetch manifest @rollup/rollup-darwin-x64@4.71.1
+243 silly fetch manifest @rollup/rollup-android-x64@4.71.1
+244 silly fetch manifest @rollup/rollup-freebsd-x64@4.71.1
+245 silly fetch manifest @rollup/rollup-openbsd-x64@4.71.1
+246 silly fetch manifest @rollup/rollup-darwin-arm64@4.71.1
+247 silly fetch manifest @rollup/rollup-android-arm64@4.71.1
+248 silly fetch manifest @rollup/rollup-freebsd-arm64@4.71.1
+249 silly fetch manifest @rollup/rollup-linux-x64-gnu@4.71.1
+250 silly fetch manifest @rollup/rollup-win32-x64-gnu@4.71.1
+251 silly fetch manifest @rollup/rollup-linux-x64-musl@4.71.1
+252 silly fetch manifest @rollup/rollup-win32-x64-msvc@4.71.1
+253 silly fetch manifest @rollup/rollup-linux-arm64-gnu@4.71.1
+254 silly fetch manifest @rollup/rollup-linux-ppc64-gnu@4.71.1
+255 silly fetch manifest @rollup/rollup-linux-s390x-gnu@4.71.1
+256 silly fetch manifest @rollup/rollup-win32-ia32-msvc@4.71.1
+257 silly fetch manifest @rollup/rollup-android-arm-eabi@4.71.1
+258 silly fetch manifest @rollup/rollup-linux-arm64-musl@4.71.1
+259 silly fetch manifest @rollup/rollup-linux-ppc64-musl@4.71.1
+260 silly fetch manifest @rollup/rollup-win32-arm64-msvc@4.71.1
+261 silly fetch manifest @rollup/rollup-linux-loong64-gnu@4.71.1
+262 silly fetch manifest @rollup/rollup-linux-riscv64-gnu@4.71.1
+263 silly fetch manifest @rollup/rollup-openharmony-arm64@4.71.1
+264 silly fetch manifest @rollup/rollup-linux-loong64-musl@4.71.1
+265 silly fetch manifest @rollup/rollup-linux-riscv64-musl@4.71.1
+266 silly fetch manifest @rollup/rollup-linux-arm-gnueabihf@4.71.1
+267 silly fetch manifest @rollup/rollup-linux-arm-musleabihf@4.71.1
+268 http fetch GET 200 https://registry.npmjs.org/@esbuild%2faix-ppc64 84ms (cache miss)
+269 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-arm 111ms (cache miss)
+270 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fdarwin-x64 116ms (cache miss)
+271 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-ppc64 115ms (cache miss)
+272 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-x64 122ms (cache miss)
+273 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-x64 119ms (cache miss)
+274 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-ia32 125ms (cache miss)
+275 http fetch GET 200 https://registry.npmjs.org/@esbuild%2ffreebsd-x64 123ms (cache miss)
+276 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fwin32-x64 128ms (cache miss)
+277 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fwin32-ia32 198ms (cache miss)
+278 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fsunos-x64 201ms (cache miss)
+279 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-s390x 205ms (cache miss)
+280 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fnetbsd-x64 225ms (cache miss)
+281 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-arm 225ms (cache miss)
+282 http fetch GET 200 https://registry.npmjs.org/picocolors 221ms (cache miss)
+283 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fopenbsd-x64 229ms (cache miss)
+284 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-x64 220ms (cache miss)
+285 http fetch GET 200 https://registry.npmjs.org/source-map-js 225ms (cache miss)
+286 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fdarwin-arm64 242ms (cache miss)
+287 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 232ms (cache miss)
+288 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fwin32-arm64 248ms (cache miss)
+289 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 245ms (cache miss)
+290 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-arm64 257ms (cache miss)
+291 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-riscv64 259ms (cache miss)
+292 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-mips64el 259ms (cache miss)
+293 http fetch GET 200 https://registry.npmjs.org/@esbuild%2ffreebsd-arm64 270ms (cache miss)
+294 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 265ms (cache miss)
+295 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-darwin-x64 270ms (cache miss)
+296 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-loong64 279ms (cache miss)
+297 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 276ms (cache miss)
+298 http fetch GET 200 https://registry.npmjs.org/nanoid 290ms (cache miss)
+299 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-arm64 287ms (cache miss)
+300 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-arm64 307ms (cache miss)
+301 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu 296ms (cache miss)
+302 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-x64-gnu 297ms (cache miss)
+303 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl 294ms (cache miss)
+304 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu 299ms (cache miss)
+305 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-x64-msvc 301ms (cache miss)
+306 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc 300ms (cache miss)
+307 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu 304ms (cache miss)
+308 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 301ms (cache miss)
+309 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc 307ms (cache miss)
+310 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl 307ms (cache miss)
+311 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu 311ms (cache miss)
+312 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl 307ms (cache miss)
+313 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu 308ms (cache miss)
+314 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl 307ms (cache miss)
+315 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu 310ms (cache miss)
+316 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi 315ms (cache miss)
+317 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl 320ms (cache miss)
+318 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf 313ms (cache miss)
+319 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf 314ms (cache miss)
+320 timing idealTree:node_modules/vite Completed in 352ms
+321 silly placeDep ROOT nanoid@3.3.20 OK for: postcss@8.5.35 want: ^3.3.20
+322 silly placeDep ROOT picocolors@1.1.1 OK for: postcss@8.5.35 want: ^1.1.1
+323 silly placeDep ROOT source-map-js@1.3.0 OK for: postcss@8.5.35 want: ^1.3.0
+324 timing idealTree:node_modules/postcss Completed in 4ms
+325 timing idealTree:node_modules/nanoid Completed in 0ms
+326 timing idealTree:node_modules/picocolors Completed in 0ms
+327 silly placeDep ROOT @rollup/rollup-android-arm-eabi@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+328 silly placeDep ROOT @rollup/rollup-android-arm64@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+329 silly placeDep ROOT @rollup/rollup-android-x64@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+330 silly placeDep ROOT @rollup/rollup-darwin-arm64@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+331 silly placeDep ROOT @rollup/rollup-darwin-x64@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+332 silly placeDep ROOT @rollup/rollup-freebsd-arm64@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+333 silly placeDep ROOT @rollup/rollup-freebsd-x64@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+334 silly placeDep ROOT @rollup/rollup-linux-arm-gnueabihf@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+335 silly placeDep ROOT @rollup/rollup-linux-arm-musleabihf@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+336 silly placeDep ROOT @rollup/rollup-linux-arm64-gnu@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+337 silly placeDep ROOT @rollup/rollup-linux-arm64-musl@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+338 silly placeDep ROOT @rollup/rollup-linux-loong64-gnu@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+339 silly placeDep ROOT @rollup/rollup-linux-loong64-musl@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+340 silly placeDep ROOT @rollup/rollup-linux-ppc64-gnu@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+341 silly placeDep ROOT @rollup/rollup-linux-ppc64-musl@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+342 silly placeDep ROOT @rollup/rollup-linux-riscv64-gnu@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+343 silly placeDep ROOT @rollup/rollup-linux-riscv64-musl@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+344 silly placeDep ROOT @rollup/rollup-linux-s390x-gnu@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+345 silly placeDep ROOT @rollup/rollup-linux-x64-gnu@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+346 silly placeDep ROOT @rollup/rollup-linux-x64-musl@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+347 silly placeDep ROOT @rollup/rollup-openbsd-x64@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+348 silly placeDep ROOT @rollup/rollup-openharmony-arm64@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+349 silly placeDep ROOT @rollup/rollup-win32-arm64-msvc@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+350 silly placeDep ROOT @rollup/rollup-win32-ia32-msvc@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+351 silly placeDep ROOT @rollup/rollup-win32-x64-gnu@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+352 silly placeDep ROOT @rollup/rollup-win32-x64-msvc@4.71.1 OK for: rollup@4.71.1 want: 4.71.1
+353 timing idealTree:node_modules/rollup Completed in 35ms
+354 timing idealTree:node_modules/@rollup/rollup-android-arm-eabi Completed in 0ms
+355 timing idealTree:node_modules/@rollup/rollup-android-arm64 Completed in 0ms
+356 timing idealTree:node_modules/@rollup/rollup-android-x64 Completed in 0ms
+357 timing idealTree:node_modules/@rollup/rollup-darwin-arm64 Completed in 0ms
+358 timing idealTree:node_modules/@rollup/rollup-darwin-x64 Completed in 0ms
+359 timing idealTree:node_modules/@rollup/rollup-freebsd-arm64 Completed in 0ms
+360 timing idealTree:node_modules/@rollup/rollup-freebsd-x64 Completed in 0ms
+361 timing idealTree:node_modules/@rollup/rollup-linux-arm-gnueabihf Completed in 0ms
+362 timing idealTree:node_modules/@rollup/rollup-linux-arm-musleabihf Completed in 0ms
+363 timing idealTree:node_modules/@rollup/rollup-linux-arm64-gnu Completed in 0ms
+364 timing idealTree:node_modules/@rollup/rollup-linux-arm64-musl Completed in 0ms
+365 timing idealTree:node_modules/@rollup/rollup-linux-loong64-gnu Completed in 0ms
+366 timing idealTree:node_modules/@rollup/rollup-linux-loong64-musl Completed in 0ms
+367 timing idealTree:node_modules/@rollup/rollup-linux-ppc64-gnu Completed in 0ms
+368 timing idealTree:node_modules/@rollup/rollup-linux-ppc64-musl Completed in 0ms
+369 timing idealTree:node_modules/@rollup/rollup-linux-riscv64-gnu Completed in 0ms
+370 timing idealTree:node_modules/@rollup/rollup-linux-riscv64-musl Completed in 0ms
+371 timing idealTree:node_modules/@rollup/rollup-linux-s390x-gnu Completed in 0ms
+372 timing idealTree:node_modules/@rollup/rollup-linux-x64-gnu Completed in 0ms
+373 timing idealTree:node_modules/@rollup/rollup-linux-x64-musl Completed in 0ms
+374 timing idealTree:node_modules/@rollup/rollup-openbsd-x64 Completed in 0ms
+375 timing idealTree:node_modules/@rollup/rollup-openharmony-arm64 Completed in 0ms
+376 timing idealTree:node_modules/@rollup/rollup-win32-arm64-msvc Completed in 0ms
+377 timing idealTree:node_modules/@rollup/rollup-win32-ia32-msvc Completed in 0ms
+378 timing idealTree:node_modules/@rollup/rollup-win32-x64-gnu Completed in 0ms
+379 timing idealTree:node_modules/@rollup/rollup-win32-x64-msvc Completed in 0ms
+380 timing idealTree:node_modules/source-map-js Completed in 0ms
+381 silly placeDep ROOT cac@6.7.14 OK for: vite-node@2.1.9 want: ^6.7.14
+382 silly placeDep node_modules/vite-node debug@4.4.3 OK for: vite-node@2.1.9 want: ^4.3.7
+383 silly placeDep ROOT es-module-lexer@1.7.0 OK for: vite-node@2.1.9 want: ^1.5.4
+384 timing idealTree:node_modules/vite-node Completed in 4ms
+385 timing idealTree:node_modules/cac Completed in 0ms
+386 timing idealTree:node_modules/es-module-lexer Completed in 0ms
+387 silly placeDep ROOT siginfo@2.0.0 OK for: why-is-node-running@2.3.0 want: ^2.0.0
+388 silly placeDep ROOT stackback@0.0.2 OK for: why-is-node-running@2.3.0 want: 0.0.2
+389 timing idealTree:node_modules/why-is-node-running Completed in 2ms
+390 timing idealTree:node_modules/siginfo Completed in 0ms
+391 timing idealTree:node_modules/stackback Completed in 0ms
+392 silly placeDep node_modules/vite-node ms@2.1.3 OK for: debug@4.4.3 want: ^2.1.3
+393 timing idealTree:node_modules/vite-node/node_modules/debug Completed in 1ms
+394 timing idealTree:node_modules/vite-node/node_modules/ms Completed in 0ms
+395 silly placeDep node_modules/vite @esbuild/aix-ppc64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+396 silly placeDep node_modules/vite @esbuild/android-arm@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+397 silly placeDep node_modules/vite @esbuild/android-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+398 silly placeDep node_modules/vite @esbuild/android-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+399 silly placeDep node_modules/vite @esbuild/darwin-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+400 silly placeDep node_modules/vite @esbuild/darwin-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+401 silly placeDep node_modules/vite @esbuild/freebsd-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+402 silly placeDep node_modules/vite @esbuild/freebsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+403 silly placeDep node_modules/vite @esbuild/linux-arm@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+404 silly placeDep node_modules/vite @esbuild/linux-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+405 silly placeDep node_modules/vite @esbuild/linux-ia32@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+406 silly placeDep node_modules/vite @esbuild/linux-loong64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+407 silly placeDep node_modules/vite @esbuild/linux-mips64el@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+408 silly placeDep node_modules/vite @esbuild/linux-ppc64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+409 silly placeDep node_modules/vite @esbuild/linux-riscv64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+410 silly placeDep node_modules/vite @esbuild/linux-s390x@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+411 silly placeDep node_modules/vite @esbuild/linux-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+412 silly placeDep node_modules/vite @esbuild/netbsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+413 silly placeDep node_modules/vite @esbuild/openbsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+414 silly placeDep node_modules/vite @esbuild/sunos-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+415 silly placeDep node_modules/vite @esbuild/win32-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+416 silly placeDep node_modules/vite @esbuild/win32-ia32@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+417 silly placeDep node_modules/vite @esbuild/win32-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+418 timing idealTree:node_modules/vite/node_modules/esbuild Completed in 19ms
+419 timing idealTree:node_modules/vite/node_modules/@esbuild/aix-ppc64 Completed in 0ms
+420 timing idealTree:node_modules/vite/node_modules/@esbuild/android-arm Completed in 0ms
+421 timing idealTree:node_modules/vite/node_modules/@esbuild/android-arm64 Completed in 0ms
+422 timing idealTree:node_modules/vite/node_modules/@esbuild/android-x64 Completed in 0ms
+423 timing idealTree:node_modules/vite/node_modules/@esbuild/darwin-arm64 Completed in 0ms
+424 timing idealTree:node_modules/vite/node_modules/@esbuild/darwin-x64 Completed in 0ms
+425 timing idealTree:node_modules/vite/node_modules/@esbuild/freebsd-arm64 Completed in 0ms
+426 timing idealTree:node_modules/vite/node_modules/@esbuild/freebsd-x64 Completed in 0ms
+427 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-arm Completed in 0ms
+428 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-arm64 Completed in 0ms
+429 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-ia32 Completed in 0ms
+430 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-loong64 Completed in 0ms
+431 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-mips64el Completed in 0ms
+432 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-ppc64 Completed in 0ms
+433 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-riscv64 Completed in 0ms
+434 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-s390x Completed in 0ms
+435 timing idealTree:node_modules/vite/node_modules/@esbuild/linux-x64 Completed in 0ms
+436 timing idealTree:node_modules/vite/node_modules/@esbuild/netbsd-x64 Completed in 0ms
+437 timing idealTree:node_modules/vite/node_modules/@esbuild/openbsd-x64 Completed in 0ms
+438 timing idealTree:node_modules/vite/node_modules/@esbuild/sunos-x64 Completed in 0ms
+439 timing idealTree:node_modules/vite/node_modules/@esbuild/win32-arm64 Completed in 0ms
+440 timing idealTree:node_modules/vite/node_modules/@esbuild/win32-ia32 Completed in 0ms
+441 timing idealTree:node_modules/vite/node_modules/@esbuild/win32-x64 Completed in 0ms
+442 silly placeDep node_modules/vitest ms@2.1.3 OK for: debug@4.4.3 want: ^2.1.3
+443 timing idealTree:node_modules/vitest/node_modules/debug Completed in 2ms
+444 timing idealTree:node_modules/vitest/node_modules/ms Completed in 0ms
+445 timing idealTree:buildDeps Completed in 2905ms
+446 timing idealTree:fixDepFlags Completed in 4ms
+447 timing idealTree Completed in 3011ms
+448 timing reify:loadTrees Completed in 3012ms
+449 timing reify:diffTrees Completed in 7ms
+450 silly reify moves {}
+451 timing reify:retireShallow Completed in 1ms
+452 timing reify:rollback:createSparse Completed in 0ms
+453 timing reify:rollback:retireShallow Completed in 0ms
+454 timing command:install Completed in 3104ms
+455 notice
+455 notice New [31mmajor[39m version of npm available! [31m9.8.1[39m -> [32m12.2.3[39m
+455 notice Changelog: [36mhttps://github.com/npm/cli/releases/tag/v12.2.3[39m
+455 notice Run [32mnpm install -g npm@12.2.3[39m to update!
+455 notice
+456 verbose stack Error: EACCES: permission denied, mkdir '/Users/winston/Documents/Code/takehome/server/node_modules/@esbuild/aix-ppc64'
+457 verbose cwd /Users/winston/Documents/Code/takehome/server
+458 verbose Darwin 25.6.0
+459 verbose node v18.18.0
+460 verbose npm  v9.8.1
+461 error code EACCES
+462 error syscall mkdir
+463 error path /Users/winston/Documents/Code/takehome/server/node_modules/@esbuild/aix-ppc64
+464 error errno -13
+465 error [Error: EACCES: permission denied, mkdir '/Users/winston/Documents/Code/takehome/server/node_modules/@esbuild/aix-ppc64'] {
+465 error   errno: -13,
+465 error   code: 'EACCES',
+465 error   syscall: 'mkdir',
+465 error   path: '/Users/winston/Documents/Code/takehome/server/node_modules/@esbuild/aix-ppc64'
+465 error }
+466 error
+466 error The operation was rejected by your operating system.
+466 error It is likely you do not have the permissions to access this file as the current user
+466 error
+466 error If you believe this might be a permissions issue, please double-check the
+466 error permissions of the file and its containing directories, or try running
+466 error the command again as root/Administrator.
+467 verbose exit -13
+468 timing npm Completed in 3407ms
+469 verbose unfinished npm timer reify 1798457312442
+470 verbose unfinished npm timer reify:createSparse 1798457315534
+471 verbose code -13
+472 error A complete log of this run can be found in: /Users/winston/Documents/Code/takehome/server/.npm-cache/_logs/2026-12-28T11_28_32_145Z-debug-0.log

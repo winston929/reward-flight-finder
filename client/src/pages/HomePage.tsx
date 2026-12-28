@@ -2,6 +2,12 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import {
+  type ApiShortUrl,
+  type ShortLinkRecord,
+  isValidHttpUrl,
+  mapApiShortUrlToRecord,
+} from "./home-page-utils";
 
 const API_BASE_URL = "http://localhost:8000";
 
@@ -23,26 +29,6 @@ type FormFields = {
   utm: UTMFields;
 };
 
-// In-memory record model for links created in this session.
-type ShortLinkRecord = {
-  id: string;
-  longUrl: string;
-  resolvedUrl: string;
-  shortUrl: string;
-  slug: string;
-  expiresAt?: string;
-  createdAt: string;
-};
-
-type ApiShortUrl = {
-  id: number;
-  slug: string;
-  longUrl: string;
-  shortUrl: string;
-  expiresAt: string | null;
-  createdAt: string;
-};
-
 type ApiErrorResponse = {
   error?: string;
 };
@@ -61,28 +47,6 @@ const DEFAULT_FORM: FormFields = {
     content: "",
   },
 };
-
-function mapApiShortUrlToRecord(item: ApiShortUrl): ShortLinkRecord {
-  return {
-    id: String(item.id),
-    longUrl: item.longUrl,
-    resolvedUrl: item.longUrl,
-    shortUrl: item.shortUrl,
-    slug: item.slug,
-    expiresAt: item.expiresAt ?? undefined,
-    createdAt: item.createdAt,
-  };
-}
-
-// Returns true only for valid http/https URLs.
-function isValidHttpUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
 
 function HomePage() {
   // Current form values.

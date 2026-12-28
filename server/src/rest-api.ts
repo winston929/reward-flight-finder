@@ -1,7 +1,8 @@
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
-import { randomInt } from "crypto";
+import { engine } from "express-handlebars";
+import path from "path";
 import {
   createShortUrl,
   createShortUrlVisit,
@@ -11,13 +12,21 @@ import {
   listShortUrls,
 } from "./models/short-url-model";
 import { shortUrlCache } from "./services/short-url-cache";
+import {
+  MAX_SLUG_LENGTH,
+  MIN_SLUG_LENGTH,
+  isValidHttpUrl,
+  parseGeneratedSlugLength,
+  randomSlug,
+} from "./url-shortener-utils";
 dotenv.config();
 
 const app = express();
 
-const DEFAULT_SLUG_LENGTH = 7;
-const MIN_SLUG_LENGTH = 7;
-const MAX_SLUG_LENGTH = 30;
+app.engine("handlebars", engine());
+app.set("view engine", "handlebars");
+app.set("views", path.join(__dirname, "views"));
+
 const MAX_SLUG_GENERATION_ATTEMPTS = 5;
 const SLUG_PATTERN = /^[a-zA-Z0-9_-]{3,30}$/;
 
@@ -39,31 +48,6 @@ function buildShortUrl(req: express.Request, slug: string) {
   return `${req.protocol}://${req.get("host")}/s/${slug}`;
 }
 
-function isValidHttpUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
-function randomSlug(length = DEFAULT_SLUG_LENGTH) {
-  return Array.from({ length }, () => {
-    const index = randomInt(62);
-
-    if (index < 10) {
-      return String.fromCharCode(48 + index);
-    }
-
-    if (index < 36) {
-      return String.fromCharCode(65 + (index - 10));
-    }
-
-    return String.fromCharCode(97 + (index - 36));
-  }).join("");
-}
-
 function getSingleHeaderValue(header: string | string[] | undefined) {
   if (!header) {
     return undefined;
@@ -76,9 +60,35 @@ function getSingleHeaderValue(header: string | string[] | undefined) {
   return header;
 }
 
+function prefersHtmlPage(req: express.Request) {
+  const acceptHeader = String(req.get("accept") ?? "").toLowerCase();
+  const wantsHtml = acceptHeader.includes("text/html");
+  const explicitlyWantsJson = acceptHeader.includes("application/json");
+
+  return wantsHtml && !explicitlyWantsJson;
+}
+
+type ErrorResponseOptions = {
+  title?: string;
+};
+
+function respondError(req: express.Request, res: express.Response, statusCode: number, message: string, options?: ErrorResponseOptions) {
+  if (prefersHtmlPage(req)) {
+    res.status(statusCode).render("error", {
+      layout: "main",
+      statusCode,
+      title: options?.title ?? "Request failed",
+      message,
+    });
+    return;
+  }
+
+  res.status(statusCode).json({ error: message });
+}
+
 //middleware
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "100kb" }));
 
 app.post(
   "/short-urls",
@@ -96,16 +106,15 @@ app.post(
       throw new ApiError(400, "`customSlug` must be 3-30 characters and contain only letters, numbers, - or _");
     }
 
-    let generatedSlugLength = DEFAULT_SLUG_LENGTH;
+    let generatedSlugLength;
     if (!customSlug && rawNumChars !== undefined) {
-      const parsedNumChars = Number(rawNumChars);
-      const isInt = Number.isInteger(parsedNumChars);
-
-      if (!isInt || parsedNumChars < MIN_SLUG_LENGTH || parsedNumChars > MAX_SLUG_LENGTH) {
+      try {
+        generatedSlugLength = parseGeneratedSlugLength(rawNumChars);
+      } catch {
         throw new ApiError(400, `\`numChars\` must be an integer between ${MIN_SLUG_LENGTH} and ${MAX_SLUG_LENGTH}`);
       }
-
-      generatedSlugLength = parsedNumChars;
+    } else {
+      generatedSlugLength = parseGeneratedSlugLength(undefined);
     }
 
     let normalizedExpiresAt: string | undefined;
@@ -279,7 +288,8 @@ app.get(
     const row = cachedRow ?? (await findShortUrlBySlug(slug));
 
     if (!row) {
-      throw new ApiError(404, "Short URL not found");
+      respondError(req, res, 404, "Short URL not found", { title: "Short URL unavailable" });
+      return;
     }
 
     if (!cachedRow) {
@@ -287,7 +297,8 @@ app.get(
     }
 
     if (row.expires_at && new Date(row.expires_at).getTime() <= Date.now()) {
-      throw new ApiError(410, "This short URL has expired");
+      respondError(req, res, 410, "This short URL has expired", { title: "Link expired" });
+      return;
     }
 
     void createShortUrlVisit({
@@ -299,22 +310,45 @@ app.get(
       console.error("failed to store redirect analytics", error);
     });
 
+    if (prefersHtmlPage(req)) {
+      res.status(200).render("redirect", {
+        layout: "main",
+        title: "Redirecting...",
+        destinationUrl: row.long_url,
+        redirectDelaySeconds: 5,
+      });
+      return;
+    }
+
     res.redirect(302, row.long_url);
   }),
 );
 
 app.use((req, res) => {
-  res.status(404).json({ error: `Route not found: ${req.method} ${req.path}` });
+  respondError(req, res, 404, `Route not found: ${req.method} ${req.path}`, { title: "Page not found" });
 });
 
-app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+app.use((error: unknown, req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  if (
+    error instanceof SyntaxError &&
+    "body" in error
+  ) {
+    respondError(req, res, 400, "Invalid JSON payload", { title: "Invalid request" });
+    return;
+  }
+
+  if ((error as { type?: string })?.type === "entity.too.large") {
+    respondError(req, res, 413, "Request payload too large", { title: "Payload too large" });
+    return;
+  }
+
   if (error instanceof ApiError) {
-    res.status(error.statusCode).json({ error: error.message });
+    respondError(req, res, error.statusCode, error.message, { title: "Request failed" });
     return;
   }
 
   console.error(error);
-  res.status(500).json({ error: "Internal server error" });
+  respondError(req, res, 500, "Internal server error", { title: "Unexpected error" });
 });
 
 const PORT = process.env.PORT || 8000;
