@@ -17,10 +17,12 @@ jest.mock("react-datepicker", () => ({
 describe("HomePage", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    globalThis.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ data: [] }),
-    } as Response);
+    globalThis.fetch = jest.fn(async () =>
+      ({
+        ok: true,
+        json: async () => ({ data: [] }),
+      }) as Response,
+    ) as unknown as typeof fetch;
   });
 
   it("loads saved links from API on mount", async () => {
@@ -47,6 +49,6 @@ describe("HomePage", () => {
     await user.type(screen.getByLabelText("Long URL"), "not-a-url");
     await user.click(screen.getByRole("button", { name: "Generate short URL" }));
 
-    expect(screen.getByText("Enter a valid URL starting with http:// or https://")).toBeInTheDocument();
+    expect(screen.getByText("Enter a valid URL starting with http:// or https://")).toBeTruthy();
   });
 });

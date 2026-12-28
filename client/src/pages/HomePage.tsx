@@ -127,7 +127,7 @@ function HomePage() {
 
     const trimmedUrl = form.longUrl.trim();
     const hasProtocol = /^[a-zA-Z][a-zA-Z\d+.-]*:/.test(trimmedUrl);
-    const normalizedUrl = hasProtocol ? trimmedUrl : `http://${trimmedUrl}`;
+    const normalizedUrl = hasProtocol ? trimmedUrl : `https://${trimmedUrl}`;
     const trimmedSlug = form.customSlug.trim();
 
     // Validate destination URL protocol and syntax.
@@ -182,7 +182,7 @@ function HomePage() {
       setLinks(savedLinks);
       setForm({ ...DEFAULT_FORM, longUrl: normalizedUrl });
     } catch {
-      setError("Unable to reach API at http://localhost:8000");
+      setError("Unable to reach API");
     } finally {
       setIsSubmitting(false);
     }

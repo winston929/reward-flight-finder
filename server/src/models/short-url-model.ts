@@ -61,9 +61,10 @@ export async function createShortUrlVisit(input: {
 }
 
 export async function getShortUrlAnalytics(shortUrlId: number, recentLimit: number) {
-  const [{ count }] = await db<ShortUrlVisitDbRow>("short_url_visits")
+  const countRow = await db<ShortUrlVisitDbRow>("short_url_visits")
     .where({ short_url_id: shortUrlId })
-    .count<{ count: string }>("id as count");
+    .count<{ count: string }>("id as count")
+    .first();
 
   const recentVisits = await db<ShortUrlVisitDbRow>("short_url_visits")
     .where({ short_url_id: shortUrlId })
@@ -72,7 +73,7 @@ export async function getShortUrlAnalytics(shortUrlId: number, recentLimit: numb
     .limit(recentLimit);
 
   return {
-    clickCount: Number(count ?? 0),
+    clickCount: Number(countRow?.count ?? 0),
     recentVisits,
   };
 }

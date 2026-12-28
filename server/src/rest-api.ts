@@ -319,6 +319,8 @@ app.get(
       });
       return;
     }
+
+    res.redirect(302, row.long_url);
   }),
 );
 
