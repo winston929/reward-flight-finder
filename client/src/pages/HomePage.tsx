@@ -1,6 +1,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import {
   type ApiShortUrl,
   type ShortLinkRecord,
@@ -64,8 +66,6 @@ function HomePage() {
   const [error, setError] = useState<string>("");
   // Generated links in current browser session.
   const [links, setLinks] = useState<ShortLinkRecord[]>([]);
-  // Tracks the most recently copied short URL.
-  const [copiedText, setCopiedText] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingLinks, setIsLoadingLinks] = useState(true);
 
@@ -192,9 +192,15 @@ function HomePage() {
   const handleCopy = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      setCopiedText(value);
+      toast.success("Copied to clipboard", {
+        position: "top-center",
+        autoClose: 1500,
+      });
     } catch {
-      setError("Clipboard unavailable. Please copy manually.");
+      toast.error("Failed to copy to clipboard", {
+        position: "top-center",
+        autoClose: 1500,
+      });
     }
   };
 
@@ -209,12 +215,19 @@ function HomePage() {
 
       if (!response.ok) {
         const payload = (await response.json().catch(() => ({}))) as ApiErrorResponse;
-        setError(payload.error ?? "Failed to remove link");
+        toast.error(payload.error ?? "Failed to remove link", {
+          position: "top-center",
+          autoClose: 1500,
+        });
         return;
       }
 
       const savedLinks = await loadSavedLinks();
       setLinks(savedLinks);
+      toast.success("Link removed successfully", {
+        position: "top-center",
+        autoClose: 1500,
+      });
     } catch {
       setError("Unable to reach API at http://localhost:8000");
     }
@@ -222,6 +235,7 @@ function HomePage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
+      <ToastContainer theme="dark" />
       <div className="mx-auto w-full max-w-6xl px-6 py-10 lg:py-14">
         <header className="mb-8 flex items-center justify-between">
           <div>
@@ -391,7 +405,7 @@ function HomePage() {
                       onClick={() => handleCopy(latestLink.shortUrl)}
                       className="rounded-md border border-cyan-500/60 px-3 py-2 text-sm text-cyan-200 transition hover:bg-cyan-500/10"
                     >
-                      {copiedText === latestLink.shortUrl ? "Copied" : "Copy link"}
+                      Copy link
                     </button>
                     <a
                       href={latestLink.resolvedUrl}
@@ -449,7 +463,7 @@ function HomePage() {
                             onClick={() => handleCopy(link.shortUrl)}
                             className="rounded-md border border-slate-700 px-2 py-1 text-xs transition hover:border-slate-500"
                           >
-                            {copiedText === link.shortUrl ? "Copied" : "Copy"}
+                            Copy
                           </button>
                           <button
                             type="button"
