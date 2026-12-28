@@ -1,3 +1,36 @@
+/*
+Reference SQL (PostgreSQL)
+
+-- Up migration
+CREATE TABLE IF NOT EXISTS short_urls (
+  id BIGSERIAL PRIMARY KEY,
+  slug VARCHAR(64) NOT NULL UNIQUE,
+  long_url TEXT NOT NULL,
+  expires_at TIMESTAMPTZ NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS short_urls_created_at_idx
+  ON short_urls (created_at);
+
+CREATE TABLE IF NOT EXISTS short_url_visits (
+  id BIGSERIAL PRIMARY KEY,
+  short_url_id BIGINT NOT NULL REFERENCES short_urls(id) ON DELETE CASCADE,
+  requested_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  ip_address VARCHAR(128) NULL,
+  user_agent TEXT NULL,
+  referrer TEXT NULL
+);
+
+CREATE INDEX IF NOT EXISTS short_url_visits_lookup_idx
+  ON short_url_visits (short_url_id, requested_at);
+
+-- Down migration
+DROP TABLE IF EXISTS short_url_visits;
+DROP TABLE IF EXISTS short_urls;
+*/
+
 /**
  * @param { import("knex").Knex } knex
  * @returns { Promise<void> }
