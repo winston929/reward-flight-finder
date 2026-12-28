@@ -50,6 +50,8 @@ const DEFAULT_FORM: FormFields = {
 };
 
 const MAX_URL_DISPLAY_LENGTH = 60;
+const TOAST_POSITION = "top-center";
+const TOAST_AUTO_CLOSE_MS = 1500;
 
 function truncateUrlDisplay(value: string, maxLength = MAX_URL_DISPLAY_LENGTH) {
   if (value.length <= maxLength) {
@@ -181,6 +183,16 @@ function HomePage() {
       const savedLinks = await loadSavedLinks();
       setLinks(savedLinks);
       setForm({ ...DEFAULT_FORM, longUrl: normalizedUrl });
+
+      toast.success(<>
+        <div>Short URL created successfully</div>
+        <a href={payload.data.shortUrl} target="_blank" rel="noreferrer" className="ml-1 underline">
+          {payload.data.shortUrl}
+        </a>
+      </>, {
+        position: TOAST_POSITION,
+        autoClose: TOAST_AUTO_CLOSE_MS,
+      });
     } catch {
       setError("Unable to reach API");
     } finally {
@@ -193,13 +205,13 @@ function HomePage() {
     try {
       await navigator.clipboard.writeText(value);
       toast.success("Copied to clipboard", {
-        position: "top-center",
-        autoClose: 1500,
+        position: TOAST_POSITION,
+        autoClose: TOAST_AUTO_CLOSE_MS,
       });
     } catch {
       toast.error("Failed to copy to clipboard", {
-        position: "top-center",
-        autoClose: 1500,
+        position: TOAST_POSITION,
+        autoClose: TOAST_AUTO_CLOSE_MS,
       });
     }
   };
@@ -216,8 +228,8 @@ function HomePage() {
       if (!response.ok) {
         const payload = (await response.json().catch(() => ({}))) as ApiErrorResponse;
         toast.error(payload.error ?? "Failed to remove link", {
-          position: "top-center",
-          autoClose: 1500,
+          position: TOAST_POSITION,
+          autoClose: TOAST_AUTO_CLOSE_MS,
         });
         return;
       }
@@ -225,8 +237,8 @@ function HomePage() {
       const savedLinks = await loadSavedLinks();
       setLinks(savedLinks);
       toast.success("Link removed successfully", {
-        position: "top-center",
-        autoClose: 1500,
+        position: TOAST_POSITION,
+        autoClose: TOAST_AUTO_CLOSE_MS,
       });
     } catch {
       setError("Unable to reach API at http://localhost:8000");
