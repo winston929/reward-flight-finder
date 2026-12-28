@@ -46,9 +46,9 @@ describe("HomePage", () => {
       </MemoryRouter>,
     );
 
-    await user.type(screen.getByLabelText("Long URL"), "not-a-url");
+     await user.type(screen.getByLabelText("Long URL"), "javascript:alert(1)");
     await user.click(screen.getByRole("button", { name: "Generate short URL" }));
 
-    expect(screen.getByText("Enter a valid URL starting with http:// or https://")).toBeTruthy();
+    expect(await screen.findByText("Enter a valid URL starting with http:// or https://")).toBeTruthy();
   });
 });

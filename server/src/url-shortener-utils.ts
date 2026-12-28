@@ -9,6 +9,10 @@ export function isValidHttpUrl(value: string) {
     return false;
   }
 
+  if (/^https?:\/\/\//i.test(value)) {
+    return false;
+  }
+
   try {
     const url = new URL(value);
     const protocol = url.protocol.toLowerCase();
