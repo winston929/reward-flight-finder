@@ -361,7 +361,7 @@ function HomePage() {
                 <div className="mt-3 space-y-3">
                   <div className="rounded-md border border-slate-700 bg-slate-950/70 p-3">
                     <p className="text-xs uppercase tracking-wider text-slate-400">Short URL</p>
-                    <p className="mt-1 break-all text-cyan-300">{latestLink.shortUrl}</p>
+                    <a href={latestLink.shortUrl} className="mt-1 break-all text-cyan-300">{latestLink.shortUrl}</a>
                   </div>
                   <div className="flex gap-2">
                     <button
@@ -401,7 +401,9 @@ function HomePage() {
                     return (
                       <li key={link.id} className="rounded-lg border border-slate-800 bg-slate-950/50 p-3">
                         <div className="mb-2 flex items-center justify-between gap-2">
-                          <p className="truncate text-sm text-cyan-300">{link.shortUrl}</p>
+                          <a href={link.shortUrl} target="_blank" rel="noreferrer" className="mt-1 break-all text-cyan-300">
+                            {link.shortUrl}
+                          </a>
                           <span
                             className={`rounded-full px-2 py-1 text-xs ${
                               isExpired ? "bg-rose-500/15 text-rose-300" : "bg-emerald-500/15 text-emerald-300"
